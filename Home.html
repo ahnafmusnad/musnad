@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahnaf Abrar Musnad — Student, developer, Linux enthusiast</title>
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="home/home.css">
+<script src="shared/opentype.min.js"></script>
+<script src="shared/store.js"></script>
+<script src="shared/loader.js"></script>
+<script src="home/ascii.js"></script>
+<script src="home/home.js"></script>
+</head>
+<body class="locked">
+<div class="grain"></div>
+
+<!-- LOADER -->
+<div id="loader" data-screen-label="00 Loader">
+  <div class="sig" id="loaderSig"></div>
+  <div class="meta"><span><b>●</b> writing signature…</span><span>click to skip</span><span><span id="lpct">  0</span>%</span></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo hidden" id="logo" aria-label="Home"></a>
+    <ul>
+      <li><a href="#about"><span>01.</span>about</a></li>
+      <li><a href="#work"><span>02.</span>work</a></li>
+      <li><a href="#writing"><span>03.</span>blog</a></li>
+      <li><a href="#contact"><span>04.</span>contact</a></li>
+    </ul>
+    <button class="tbtn" id="tbtn" title="Toggle theme (t)">◐</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top" data-screen-label="01 Hero">
+  <canvas id="ascii"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <div class="prompt reveal"><span class="u" id="promptUser">guest@naad</span><span class="p">:</span><span id="handle">~</span><span class="p">$</span> ./hello.sh <span class="caret"></span></div>
+      <h1 class="name" id="name"></h1>
+      <p class="builds reveal" style="transition-delay:.35s">&gt; I build <span class="scr" id="scr">things</span></p>
+      <p class="tagline reveal" id="tagline" style="transition-delay:.45s"></p>
+      <div class="ctas reveal" style="transition-delay:.55s">
+        <a class="btn pri" href="#work">see my work <span class="ar">→</span></a>
+        <a class="btn" href="#contact">get in touch</a>
+      </div>
+    </div>
+
+    <aside class="portrait">
+      <div class="wbar"><i></i><i></i><i></i><span>portrait.jpg</span><em>● rec</em></div>
+      <div class="photo" id="photo" title="Click or drop a photo">
+        <div class="slot"></div>
+        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" hidden>
+      <div class="pmeta">
+        <div>location<b id="loc">—</b></div>
+        <div>status<b id="avail">—</b></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="status">
+    <div class="wrap">
+      <span class="seg"><span class="mode">NORMAL</span></span>
+      <span class="seg">local time <b id="clock">--:--:--</b></span>
+      <span class="seg">os <b>arch</b></span>
+      <span class="seg">utf-8</span>
+      <span class="seg hint">move your mouse · click for a ripple · <kbd>t</kbd> theme</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- STATS -->
+  <section class="stats" id="stats" data-rv></section>
+
+  <!-- ABOUT / OVERVIEW BENTO -->
+  <section class="sec" id="about" data-screen-label="02 Overview">
+    <div class="shead" data-rv>
+      <div><div class="k">// 01 — index</div><h2>A quick <span class="serif">tour</span></h2></div>
+      <p>The short version. Every card opens a full page with the rest of the story.</p>
+    </div>
+
+    <div class="bento">
+      <a class="card w7 about" href="#about-page" data-rv>
+        <div class="ch"><span>about.md</span><span class="go">read more <span class="ar">↗</span></span></div>
+        <div class="cb">
+          <p class="big" id="aboutBig"></p>
+          <div class="chips" id="aboutChips"></div>
+        </div>
+      </a>
+
+      <div class="card w5 term" data-rv>
+        <div class="ch"><span>zsh — 80×24</span><span>●●●</span></div>
+        <div class="cb"><pre id="termBody"></pre></div>
+      </div>
+
+      <a class="card w8" href="#projects-page" id="work" data-rv>
+        <div class="ch"><span>projects/ · <span id="projCount"></span></span><span class="go">all projects <span class="ar">↗</span></span></div>
+        <div class="cb">
+          <h3 style="margin-bottom:24px">Built for fun, <span class="serif" style="color:var(--fg-2)">built to learn.</span></h3>
+          <div class="projs" id="projs"></div>
+        </div>
+      </a>
+
+      <a class="card w4" href="#achievements-page" data-rv>
+        <div class="ch"><span>achievements.log</span><span class="go">all <span class="ar">↗</span></span></div>
+        <div class="cb">
+          <h3>Receipts</h3>
+          <ul class="ach" id="ach"></ul>
+        </div>
+      </a>
+
+      <a class="card w6" href="#skills-page" data-rv>
+        <div class="ch"><span>skills.json</span><span class="go">full stack <span class="ar">↗</span></span></div>
+        <div class="cb">
+          <h3>Toolkit</h3>
+          <div class="skg" id="skg"></div>
+        </div>
+      </a>
+
+      <div class="card w6" data-rv>
+        <div class="ch"><span>currently_learning.sh</span><span><span class="live"></span>in progress</span></div>
+        <div class="cb">
+          <h3>Rabbit holes</h3>
+          <div class="bars" id="bars" style="margin-top:22px"></div>
+        </div>
+      </div>
+
+      <a class="card w8" href="#blog-page" id="writing" data-rv>
+        <div class="ch"><span>blog/ · latest</span><span class="go">all posts <span class="ar">↗</span></span></div>
+        <div class="cb">
+          <h3>Writing</h3>
+          <ul class="posts" id="posts"></ul>
+        </div>
+      </a>
+
+      <a class="card w4" href="#interests-page" data-rv>
+        <div class="ch"><span>off_the_clock/</span><span class="go">more <span class="ar">↗</span></span></div>
+        <div class="cb">
+          <h3>Inputs that feed <span class="serif" style="color:var(--fg-2)">the output</span></h3>
+          <div class="ints" id="ints"></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" data-screen-label="03 Contact" data-rv>
+    <div class="k">// 04 — contact</div>
+    <h2>Let's build<br>something <span class="serif acc">worth</span><br>scrolling.</h2>
+    <a class="mail" id="mail" href="#"></a>
+    <div class="socials" id="socials"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fsig" id="fsig"></span>
+    <span>© <span id="year"></span> · hand-built, no tracking · <a href="#admin" style="color:var(--fg-3)">admin</a></span>
+    <span>shortcuts: <kbd style="font:inherit">a</kbd> <kbd style="font:inherit">p</kbd> <kbd style="font:inherit">b</kbd> <kbd style="font:inherit">c</kbd> <kbd style="font:inherit">t</kbd></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<input type="file" hidden>
+</body>
+</html>
