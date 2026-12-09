@@ -77,7 +77,7 @@
   /* ---------- photo slot ---------- */
   function renderPhoto() {
     const ph = $('#photo');
-    const src = data.profile.photo;
+    const src = data.profile.photo || 'assets/portrait.jpg';
     ph.querySelector('.slot').innerHTML = src ? `<img src="${src}" alt="${esc(data.profile.name)}">`
       : `<div class="ph">[ your photo ]<br>click or drop an image<br><span style="opacity:.6">4:5 portrait works best</span></div>`;
   }

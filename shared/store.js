@@ -23,7 +23,7 @@
       available: true,
       currently: 'Learning penetration testing & kernel internals',
       bio: 'I am a student from Chattogram, Bangladesh, immersing myself in the world of technology. After the annual exam of class seven, my father bought me a laptop — and from then, there was no stopping me. Four years of coding, 25+ Linux distros later, and still breaking things to understand them.',
-      photo: ''
+      photo: 'assets/portrait.jpg'
     },
     stats: [
       { id: uid(), value: '4+', label: 'years coding' },
