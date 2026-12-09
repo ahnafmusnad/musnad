@@ -21,7 +21,7 @@
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cols = Math.ceil(W / (cell * 0.62)); rows = Math.ceil(H / cell);
-      ctx.font = `500 ${cell - 2}px 'Geist Mono', monospace`;
+      ctx.font = `700 ${cell - 2}px 'JetBrains Mono', monospace`;
       ctx.textBaseline = 'top';
     }
     const host = opts.host || canvas.parentElement;

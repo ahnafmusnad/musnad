@@ -6,12 +6,12 @@
   const root = document.documentElement;
 
   /* ---------- theme ---------- */
-  const savedTheme = localStorage.getItem('musnad.theme') || data.settings.theme || 'dark';
+  const savedTheme = localStorage.getItem('musnad.theme') || data.settings.theme || 'light';
   root.dataset.theme = savedTheme;
   function toggleTheme() {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t; localStorage.setItem('musnad.theme', t);
-    $('#tbtn').textContent = t === 'dark' ? '◐' : '◑';
+    $('#tbtn').textContent = t === 'dark' ? 'LIGHT' : 'DARK';
   }
 
   /* ---------- render ---------- */
@@ -155,9 +155,16 @@
     window._rvCheck = check;
     addEventListener('scroll', () => { $('.nav').classList.toggle('scrolled', scrollY > 20); check(); }, { passive: true });
     addEventListener('resize', check);
-    document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-    }));
+  }
+
+  /* ---------- ticker ---------- */
+  function ticker() {
+    const track = $('#tickerTrack');
+    if (!track) return;
+    const items = [...new Set([...data.skills.flatMap(g => g.items), ...data.learning.map(l => l.label)])].slice(0, 12);
+    if (!items.length) return;
+    const run = items.map(t => `<span>${esc(t)}</span><i>∗</i>`).join('');
+    track.innerHTML = run + run;   // duplicated so translateX(-50%) loops seamlessly
   }
 
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); }
@@ -209,7 +216,7 @@
     $('#logo').classList.remove('hidden');
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
-    AsciiField($('#ascii'), { host: $('.hero') });
+    AsciiField($('#ascii'), { host: $('.ascii-panel') });
     scrambler($('#scr'), data.profile.rotating);
     setTimeout(() => window._rvCheck && window._rvCheck(), 600);
   }
@@ -224,13 +231,13 @@
 
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    $('#tbtn').textContent = root.dataset.theme === 'dark' ? '◐' : '◑';
+    $('#tbtn').textContent = root.dataset.theme === 'dark' ? 'LIGHT' : 'DARK';
     $('#tbtn').addEventListener('click', toggleTheme);
-    render(); wirePhoto(); clock(); reveals();
+    render(); wirePhoto(); clock(); reveals(); ticker();
     $('#mail').addEventListener('click', e => {
       if (e.target.classList.contains('cp')) { e.preventDefault(); navigator.clipboard.writeText(data.contacts.find(c => c.label === 'email').value); toast('email copied ✓'); }
     });
     intro().catch(err => { console.warn(err); $('#loader') && $('#loader').remove(); start(); });
-    S.onChange(d => { data = d; render(); });
+    S.onChange(d => { data = d; render(); ticker(); });
   });
 })();

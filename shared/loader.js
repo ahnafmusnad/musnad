@@ -1,13 +1,15 @@
-/* Cursive signature loader.
-   Loads Great Vibes, converts the word into glyph contours, and reveals the ink
-   along each contour at constant "pen speed" — you see the writing, never the pen. */
+/* Handwritten signature loader.
+   Loads a subset of Caveat Bold, converts the word into glyph contours, and
+   reveals the ink along each contour at constant "pen speed" — you see the
+   writing, never the pen. Swap SHARED FONT below for a different hand, then
+   re-subset it to keep the download small. */
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const el = (t, a = {}) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
 
   let fontPromise;
   function loadFont() {
-    if (!fontPromise) fontPromise = new Promise((res, rej) => opentype.load('shared/GreatVibes-Regular.ttf', (e, f) => e ? rej(e) : res(f)));
+    if (!fontPromise) fontPromise = new Promise((res, rej) => opentype.load('shared/Caveat-Bold.ttf', (e, f) => e ? rej(e) : res(f)));
     return fontPromise;
   }
 
@@ -44,7 +46,7 @@
     });
 
     const fill = el('path', { d: full.toPathData(2), fill: 'currentColor', mask: `url(#${uid}m)` });
-    if (opts.glowOn !== false) fill.setAttribute('filter', `url(#${uid}g)`);
+    if (opts.glowOn === true) fill.setAttribute('filter', `url(#${uid}g)`);
     svg.appendChild(fill);
     return { svg, contours, fill, mask, setStatic() { fill.removeAttribute('mask'); } };
   }
@@ -52,7 +54,7 @@
   // Animate the reveal. Must be in the DOM so getTotalLength works.
   function write(sig, duration = 2600) {
     let total = 0;
-    sig.contours.forEach(c => { c.len = c.path.getTotalLength() || 1; total += c.len; });
+    sig.contours.forEach(c => { c.len = (typeof c.path.getTotalLength === 'function' ? c.path.getTotalLength() : 0) || 120; total += c.len; });
     let t = 0;
     const anims = sig.contours.map(c => {
       c.path.style.strokeDasharray = c.len + ' ' + (c.len + 10);
