@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahnaf Abrar Musnad — Student, developer, Linux enthusiast</title>
 <meta name="description" content="Ahnaf Abrar Musnad — student, developer and Linux enthusiast from Chattogram, Bangladesh. Django backends, terminal tools and things that break.">
-<meta name="theme-color" content="#fdc800">
+<meta name="theme-color" content="#060607">
+<meta property="og:title" content="Ahnaf Abrar Musnad">
+<meta property="og:description" content="Student, developer, Linux enthusiast from Chattogram, Bangladesh.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="home/home.css">
 <script src="shared/opentype.min.js"></script>
@@ -16,11 +21,15 @@
 </head>
 <body class="locked">
 
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <!-- LOADER -->
 <div id="loader" data-screen-label="00 Loader">
   <div class="sig" id="loaderSig" aria-label="Musnad"></div>
   <div class="meta">
-    <span><span class="live-dot"></span> writing signature…</span>
+    <span><span class="dot"></span>writing signature</span>
     <span>click to skip</span>
     <span><span id="lpct">  0</span>%</span>
   </div>
@@ -31,14 +40,14 @@
 <nav class="nav">
   <div class="wrap">
     <a href="#top" class="logo hidden" id="logo" aria-label="Home"></a>
-    <span class="nav-tag">Portfolio № 01</span>
+    <span class="nav-tag">Portfolio — 2026</span>
     <ul>
       <li><a href="#about"><span>01</span>about</a></li>
       <li><a href="#work"><span>02</span>work</a></li>
       <li><a href="#writing"><span>03</span>blog</a></li>
       <li><a href="#contact"><span>04</span>contact</a></li>
     </ul>
-    <button class="tbtn" id="tbtn" aria-label="Toggle theme" title="Toggle theme (t)">DARK</button>
+    <button class="tbtn" id="tbtn" aria-label="Toggle theme" title="Toggle theme (t)">◑</button>
   </div>
 </nav>
 
@@ -46,50 +55,51 @@
 <header class="hero" id="top" data-screen-label="01 Hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <div class="kicker"><span class="live-dot"></span>open to collab</div>
+      <div class="eyebrow"><span class="live-dot"></span>open to collaborate — Chattogram, BD</div>
 
-      <div class="prompt reveal"><span class="u" id="promptUser">guest@naad</span><span class="p">:</span><span id="handle">~</span><span class="p">$</span> <span class="cmd">./hello.sh</span> <span class="caret"></span></div>
+      <div class="prompt reveal"><span class="u" id="promptUser">guest@naad</span><span>:</span><span id="handle">~</span><span>$</span> <span class="cmd">./hello.sh</span> <span class="caret"></span></div>
 
       <h1 class="name" id="name"></h1>
 
-      <p class="builds reveal" style="transition-delay:.3s">&gt; I build <span class="scr" id="scr">things</span></p>
-      <p class="tagline reveal" id="tagline" style="transition-delay:.4s"></p>
+      <p class="builds reveal" style="transition-delay:.34s">&gt; I build <span class="scr" id="scr">things</span></p>
+      <p class="tagline reveal" id="tagline" style="transition-delay:.44s"></p>
 
-      <div class="ctas reveal" style="transition-delay:.5s">
-        <a class="btn pri" href="#work">see my work <span class="ar">→</span></a>
-        <a class="btn" href="#contact">get in touch</a>
+      <div class="ctas reveal" style="transition-delay:.54s">
+        <a class="btn pri" href="#work" data-magnetic>see my work <span class="ar">→</span></a>
+        <a class="btn" href="#contact" data-magnetic>get in touch</a>
       </div>
     </div>
 
-    <aside class="portrait">
-      <div class="wbar"><span>portrait.jpg</span><em>rec</em></div>
-      <div class="photo" id="photo" title="Click or drop a photo">
-        <div class="slot"></div>
-        <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-      </div>
-      <input type="file" id="photoInput" accept="image/*" hidden>
-      <div class="pmeta">
-        <div>location<b id="loc">—</b></div>
-        <div>status<b id="avail">—</b></div>
+    <aside class="portrait" id="portrait">
+      <div class="frame">
+        <div class="wbar"><span>portrait.jpg</span><em>rec</em></div>
+        <div class="photo" id="photo" title="Click or drop a photo">
+          <div class="slot"></div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div class="pmeta">
+          <div>location<b id="loc">—</b></div>
+          <div>status<b id="avail">—</b></div>
+        </div>
       </div>
     </aside>
   </div>
 
   <div class="status">
     <div class="wrap">
-      <span class="seg"><span class="mode">Normal</span></span>
+      <span class="seg"><span class="mode">Available</span></span>
       <span class="seg">local time <b id="clock">--:--:--</b></span>
       <span class="seg">os <b>arch</b></span>
       <span class="seg">utf-8</span>
-      <span class="seg hint">click the field below · <kbd>t</kbd> theme</span>
+      <span class="seg hint"><span class="scrollcue"><i></i>scroll</span></span>
     </div>
   </div>
 </header>
 
-<!-- TICKER -->
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker">
-    <div class="ticker-track" id="tickerTrack"></div>
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track" id="tickerTrack"></div>
   </div>
 </div>
 
@@ -101,10 +111,10 @@
   <section class="sec" id="about" data-screen-label="02 Overview">
     <div class="shead" data-rv>
       <div>
-        <div class="k">01 / index</div>
+        <div class="k">01 — index</div>
         <h2>A quick <span class="mark">tour</span></h2>
       </div>
-      <p>The short version. Every card is a door into the longer story.</p>
+      <p>The short version. Every card opens a full page with the rest of the story.</p>
     </div>
 
     <div class="bento">
@@ -179,7 +189,7 @@
 
   <!-- CONTACT -->
   <section class="contact" id="contact" data-screen-label="04 Contact" data-rv>
-    <div class="k">04 / contact</div>
+    <div class="k">04 — contact</div>
     <h2>Let's build<br>something <span class="mark">worth</span><br>scrolling.</h2>
     <a class="mail" id="mail" href="#"></a>
     <div class="socials" id="socials"></div>

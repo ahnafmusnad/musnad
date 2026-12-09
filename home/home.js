@@ -6,12 +6,12 @@
   const root = document.documentElement;
 
   /* ---------- theme ---------- */
-  const savedTheme = localStorage.getItem('musnad.theme') || data.settings.theme || 'light';
+  const savedTheme = localStorage.getItem('musnad.theme') || data.settings.theme || 'dark';
   root.dataset.theme = savedTheme;
   function toggleTheme() {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t; localStorage.setItem('musnad.theme', t);
-    $('#tbtn').textContent = t === 'dark' ? 'LIGHT' : 'DARK';
+    $('#tbtn').textContent = t === 'dark' ? '◑' : '◐';
   }
 
   /* ---------- render ---------- */
@@ -52,7 +52,7 @@
     ].join('\n');
 
     $('#projs').innerHTML = data.projects.slice(0, 3).map(pr => `
-      <div class="proj">${pr.image ? `<img src="${esc(pr.image)}" alt="${esc(pr.title)}">` : '<div class="ph" style="height:100%">project shot</div>'}
+      <div class="proj"><div class="shot">${pr.image ? `<img src="${esc(pr.image)}" alt="${esc(pr.title)}" loading="lazy">` : '<div class="ph" style="height:100%">project shot</div>'}</div>
       <div class="pl"><b>${esc(pr.title)}</b><span>${esc(pr.kind || pr.tags.join(' · '))}</span></div></div>`).join('');
     $('#projCount').textContent = String(data.projects.length).padStart(2, '0') + ' projects';
 
@@ -221,6 +221,59 @@
     setTimeout(() => window._rvCheck && window._rvCheck(), 600);
   }
 
+
+  /* ---------- motion: progress, cursor, magnetics, tilt ---------- */
+  function motion() {
+    const mm = typeof window.matchMedia === 'function' ? window.matchMedia.bind(window) : () => ({ matches: false });
+    const reduce = mm('(prefers-reduced-motion: reduce)').matches;
+    const barEl = $('#progress');
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      barEl.style.width = (h > 0 ? Math.min(1, scrollY / h) * 100 : 0) + '%';
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+    if (reduce) return;
+
+    const fine = mm('(hover: hover) and (pointer: fine)').matches;
+    if (!fine) return;
+
+    const dot = $('#cursor'), ring = $('#cursorRing');
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px)`;
+      document.body.classList.toggle('cursor-hot', !!e.target.closest('a, button, .photo, [data-magnetic]'));
+    }, { passive: true });
+    (function loop() {
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      requestAnimationFrame(loop);
+    })();
+
+    document.querySelectorAll('[data-magnetic]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = `translate(${dx * 9}px, ${dy * 9}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+
+    const portrait = $('#portrait'), hero = portrait && portrait.closest('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - .5;
+        const dy = (e.clientY - r.top) / r.height - .5;
+        portrait.style.transform = `perspective(1000px) rotateY(${dx * 5}deg) rotateX(${-dy * 5}deg) translate3d(${dx * -8}px, ${dy * -8}px, 0)`;
+      });
+      hero.addEventListener('pointerleave', () => { portrait.style.transform = ''; });
+    }
+  }
+
   /* ---------- keyboard ---------- */
   addEventListener('keydown', e => {
     if (e.target.matches('input, textarea')) return;
@@ -231,9 +284,9 @@
 
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    $('#tbtn').textContent = root.dataset.theme === 'dark' ? 'LIGHT' : 'DARK';
+    $('#tbtn').textContent = root.dataset.theme === 'dark' ? '◑' : '◐';
     $('#tbtn').addEventListener('click', toggleTheme);
-    render(); wirePhoto(); clock(); reveals(); ticker();
+    render(); wirePhoto(); clock(); reveals(); ticker(); motion();
     $('#mail').addEventListener('click', e => {
       if (e.target.classList.contains('cp')) { e.preventDefault(); navigator.clipboard.writeText(data.contacts.find(c => c.label === 'email').value); toast('email copied ✓'); }
     });
