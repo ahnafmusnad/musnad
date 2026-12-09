@@ -8,7 +8,7 @@
     settings: {
       adminPassword: 'musnad',
       showLoader: true,
-      theme: 'dark'
+      theme: 'light'
     },
     profile: {
       name: 'Ahnaf Abrar Musnad',

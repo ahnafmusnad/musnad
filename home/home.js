@@ -6,12 +6,12 @@
   const root = document.documentElement;
 
   /* ---------- theme ---------- */
-  const savedTheme = localStorage.getItem('musnad.theme') || data.settings.theme || 'dark';
+  const savedTheme = localStorage.getItem('musnad.theme') || data.settings.theme || 'light';
   root.dataset.theme = savedTheme;
   function toggleTheme() {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t; localStorage.setItem('musnad.theme', t);
-    $('#tbtn').textContent = t === 'dark' ? '◑' : '◐';
+    $('#tbtn').textContent = t === 'dark' ? '☀' : '☾';
   }
 
   /* ---------- render ---------- */
@@ -19,15 +19,16 @@
     const p = data.profile;
     const [first, ...rest] = p.name.split(' ');
     const last = rest.pop() || '';
-    $('#name').innerHTML = `
-      <span class="row"><span class="glitch" data-text="${esc(first)}">${esc(first)}</span></span>
-      <span class="row"><span class="thin">${esc(rest.join(' '))}</span></span>
-      <span class="row"><span class="glitch" data-text="${esc(last)}">${esc(last)}</span><span class="dot">.</span></span>`;
+    const middle = rest.join(' ');
+    $('#name').innerHTML =
+      `<span class="word first">${esc(first)}</span> ` +
+      (middle ? `<span class="word middle">${esc(middle)}</span> ` : '') +
+      `<span class="word last">${esc(last)}</span><span class="dot">.</span>`;
     $('#tagline').textContent = p.tagline;
     $('#loc').textContent = p.location;
     $('#avail').innerHTML = p.available ? '<span class="live"></span>open to collab' : 'heads down';
-    $('#handle').textContent = '~/' + (p.handle || 'me');
-    $('#promptUser').textContent = (p.handle || 'guest') + '@' + (p.alias || 'site').toLowerCase();
+    if ($('#handle')) $('#handle').textContent = '~/' + (p.handle || 'me');
+    if ($('#promptUser')) $('#promptUser').textContent = (p.handle || 'guest') + '@' + (p.alias || 'site').toLowerCase();
     renderPhoto();
 
     $('#stats').innerHTML = data.stats.map(s => {
@@ -35,26 +36,16 @@
       return `<div class="stat"><span class="v" data-count="${m ? m[1] : ''}">${m ? '0' : esc(s.value)}${m && m[2] ? `<sup>${esc(m[2])}</sup>` : ''}</span><span class="l">${esc(s.label)}</span></div>`;
     }).join('');
 
-    $('#aboutBig').innerHTML = esc(p.bio.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'))
-      .replace(/(Linux|Arch|laptop)/, '<em>$1</em>');
+    $('#aboutBig').innerHTML = esc(p.bio).replace(/\b(Linux|Arch|laptop)\b/, '<em>$1</em>');
     $('#aboutChips').innerHTML = data.skills.flatMap(g => g.items).slice(0, 6).map(s => `<span class="chip">${esc(s)}</span>`).join('');
 
-    $('#termBody').innerHTML = [
-      `<span class="g">➜</span> <span class="a">~</span> whoami`,
-      esc(p.name) + ` <span class="d">(aka ${esc(p.alias)})</span>`,
-      `<span class="g">➜</span> <span class="a">~</span> cat /etc/os-release | grep NAME`,
-      `NAME="Arch Linux" <span class="d"># btw</span>`,
-      `<span class="g">➜</span> <span class="a">~</span> echo $CURRENTLY`,
-      esc(p.currently),
-      `<span class="g">➜</span> <span class="a">~</span> uptime --since`,
-      `coding for ${esc((data.stats[0] || {}).value || '')} years <span class="d">· load avg: caffeine</span>`,
-      `<span class="g">➜</span> <span class="a">~</span> <span class="caret"></span>`
-    ].join('\n');
+    const nowNote = $('#nowNote');
+    if (nowNote) nowNote.innerHTML = `${esc(p.currently)}. <span class="accent">Always mid-something.</span>`;
 
     $('#projs').innerHTML = data.projects.slice(0, 3).map(pr => `
       <div class="proj"><div class="shot">${pr.image ? `<img src="${esc(pr.image)}" alt="${esc(pr.title)}" loading="lazy">` : '<div class="ph" style="height:100%">project shot</div>'}</div>
       <div class="pl"><b>${esc(pr.title)}</b><span>${esc(pr.kind || pr.tags.join(' · '))}</span></div></div>`).join('');
-    $('#projCount').textContent = String(data.projects.length).padStart(2, '0') + ' projects';
+    if ($('#projCount')) $('#projCount').textContent = String(data.projects.length).padStart(2, '0') + ' projects';
 
     $('#ach').innerHTML = data.achievements.slice(0, 3).map(a => `<li><span class="dt">${esc(a.date)}</span><div><b>${esc(a.title)}</b><span>${esc(a.org !== a.date ? a.org : a.desc)}</span></div></li>`).join('');
 
@@ -128,8 +119,10 @@
 
   /* ---------- clock / status ---------- */
   function clock() {
+    const el = $('#clock');
+    if (!el) return;
     const tz = data.profile.timezone || 'Asia/Dhaka';
-    const f = () => { $('#clock').textContent = new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+    const f = () => { el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
     f(); setInterval(f, 1000);
   }
 
@@ -216,77 +209,18 @@
     $('#logo').classList.remove('hidden');
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
-    AsciiField($('#ascii'), { host: $('.ascii-panel') });
-    scrambler($('#scr'), data.profile.rotating);
+    const field = $('#ascii');
+    if (field && window.AsciiField) AsciiField(field, { host: field.closest('.ascii-panel') || field.parentElement });
+    if ($('#scr')) scrambler($('#scr'), data.profile.rotating);
     setTimeout(() => window._rvCheck && window._rvCheck(), 600);
   }
 
 
-  /* ---------- motion: progress, cursor, magnetics, tilt ---------- */
-  function motion() {
-    const mm = typeof window.matchMedia === 'function' ? window.matchMedia.bind(window) : () => ({ matches: false });
-    const reduce = mm('(prefers-reduced-motion: reduce)').matches;
-    const barEl = $('#progress');
-    const onScroll = () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      barEl.style.width = (h > 0 ? Math.min(1, scrollY / h) * 100 : 0) + '%';
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll);
-    onScroll();
-    if (reduce) return;
-
-    const fine = mm('(hover: hover) and (pointer: fine)').matches;
-    if (!fine) return;
-
-    const dot = $('#cursor'), ring = $('#cursorRing');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    addEventListener('pointermove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate(${mx}px, ${my}px)`;
-      document.body.classList.toggle('cursor-hot', !!e.target.closest('a, button, .photo, [data-magnetic]'));
-    }, { passive: true });
-    (function loop() {
-      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(loop);
-    })();
-
-    document.querySelectorAll('[data-magnetic]').forEach(el => {
-      el.addEventListener('pointermove', e => {
-        const r = el.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-        el.style.transform = `translate(${dx * 9}px, ${dy * 9}px)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-
-    const portrait = $('#portrait'), hero = portrait && portrait.closest('.hero');
-    if (hero) {
-      hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect();
-        const dx = (e.clientX - r.left) / r.width - .5;
-        const dy = (e.clientY - r.top) / r.height - .5;
-        portrait.style.transform = `perspective(1000px) rotateY(${dx * 5}deg) rotateX(${-dy * 5}deg) translate3d(${dx * -8}px, ${dy * -8}px, 0)`;
-      });
-      hero.addEventListener('pointerleave', () => { portrait.style.transform = ''; });
-    }
-  }
-
-  /* ---------- keyboard ---------- */
-  addEventListener('keydown', e => {
-    if (e.target.matches('input, textarea')) return;
-    const map = { a: '#about', p: '#work', b: '#writing', c: '#contact' };
-    if (e.key === 't') toggleTheme();
-    else if (map[e.key]) { const el = document.querySelector(map[e.key]); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' }); }
-  });
-
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    $('#tbtn').textContent = root.dataset.theme === 'dark' ? '◑' : '◐';
+    $('#tbtn').textContent = root.dataset.theme === 'dark' ? '☀' : '☾';
     $('#tbtn').addEventListener('click', toggleTheme);
-    render(); wirePhoto(); clock(); reveals(); ticker(); motion();
+    render(); wirePhoto(); clock(); reveals(); ticker();
     $('#mail').addEventListener('click', e => {
       if (e.target.classList.contains('cp')) { e.preventDefault(); navigator.clipboard.writeText(data.contacts.find(c => c.label === 'email').value); toast('email copied ✓'); }
     });

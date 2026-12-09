@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahnaf Abrar Musnad — Student, developer, Linux enthusiast</title>
-<meta name="description" content="Ahnaf Abrar Musnad — student, developer and Linux enthusiast from Chattogram, Bangladesh. Django backends, terminal tools and things that break.">
-<meta name="theme-color" content="#060607">
+<title>Ahnaf Abrar Musnad — student, developer, somewhere in Chattogram</title>
+<meta name="description" content="Ahnaf Abrar Musnad is a student and developer from Chattogram, Bangladesh. He builds small web things, plays with Linux, and writes about it.">
+<meta name="theme-color" content="#faf6ef">
 <meta property="og:title" content="Ahnaf Abrar Musnad">
-<meta property="og:description" content="Student, developer, Linux enthusiast from Chattogram, Bangladesh.">
+<meta property="og:description" content="Student, developer, Linux enthusiast — Chattogram, Bangladesh.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,20 +16,15 @@
 <script src="shared/opentype.min.js"></script>
 <script src="shared/store.js"></script>
 <script src="shared/loader.js"></script>
-<script src="home/ascii.js"></script>
 <script src="home/home.js"></script>
 </head>
 <body class="locked">
-
-<div class="progress" id="progress"></div>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
 <!-- LOADER -->
 <div id="loader" data-screen-label="00 Loader">
   <div class="sig" id="loaderSig" aria-label="Musnad"></div>
   <div class="meta">
-    <span><span class="dot"></span>writing signature</span>
+    <span>signing in…</span>
     <span>click to skip</span>
     <span><span id="lpct">  0</span>%</span>
   </div>
@@ -40,159 +35,139 @@
 <nav class="nav">
   <div class="wrap">
     <a href="#top" class="logo hidden" id="logo" aria-label="Home"></a>
-    <span class="nav-tag">Portfolio — 2026</span>
     <ul>
-      <li><a href="#about"><span>01</span>about</a></li>
-      <li><a href="#work"><span>02</span>work</a></li>
-      <li><a href="#writing"><span>03</span>blog</a></li>
-      <li><a href="#contact"><span>04</span>contact</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#work">work</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#contact">contact</a></li>
     </ul>
-    <button class="tbtn" id="tbtn" aria-label="Toggle theme" title="Toggle theme (t)">◑</button>
+    <button class="tbtn" id="tbtn" aria-label="Switch theme" title="Switch theme">◐</button>
   </div>
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top" data-screen-label="01 Hero">
+<header class="hero" id="top" data-screen-label="01 Hello">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="live-dot"></span>open to collaborate — Chattogram, BD</div>
-
-      <div class="prompt reveal"><span class="u" id="promptUser">guest@naad</span><span>:</span><span id="handle">~</span><span>$</span> <span class="cmd">./hello.sh</span> <span class="caret"></span></div>
+      <div class="eyebrow"><span class="live-dot"></span>open to collaborations &amp; small projects</div>
 
       <h1 class="name" id="name"></h1>
 
-      <p class="builds reveal" style="transition-delay:.34s">&gt; I build <span class="scr" id="scr">things</span></p>
-      <p class="tagline reveal" id="tagline" style="transition-delay:.44s"></p>
+      <p class="lede reveal" id="tagline" style="transition-delay:.25s"></p>
+      <p class="builds reveal" style="transition-delay:.3s">Things I build: <span id="scr">things</span></p>
 
-      <div class="ctas reveal" style="transition-delay:.54s">
-        <a class="btn pri" href="#work" data-magnetic>see my work <span class="ar">→</span></a>
-        <a class="btn" href="#contact" data-magnetic>get in touch</a>
+      <div class="ctas reveal" style="transition-delay:.35s">
+        <a class="btn pri" href="#work">see what I've built <span class="ar">→</span></a>
+        <a class="btn" href="#contact">say hello</a>
       </div>
     </div>
 
-    <aside class="portrait" id="portrait">
+    <aside class="portrait">
       <div class="frame">
-        <div class="wbar"><span>portrait.jpg</span><em>rec</em></div>
         <div class="photo" id="photo" title="Click or drop a photo">
           <div class="slot"></div>
         </div>
         <input type="file" id="photoInput" accept="image/*" hidden>
-        <div class="pmeta">
-          <div>location<b id="loc">—</b></div>
-          <div>status<b id="avail">—</b></div>
-        </div>
+      </div>
+      <div class="caption">that's me — <b>Chattogram, 2026</b></div>
+      <div class="pmeta">
+        <span>📍 <b id="loc">—</b></span>
+        <span><span class="live"></span><b id="avail">—</b></span>
       </div>
     </aside>
   </div>
 
-  <div class="status">
-    <div class="wrap">
-      <span class="seg"><span class="mode">Available</span></span>
-      <span class="seg">local time <b id="clock">--:--:--</b></span>
-      <span class="seg">os <b>arch</b></span>
-      <span class="seg">utf-8</span>
-      <span class="seg hint"><span class="scrollcue"><i></i>scroll</span></span>
-    </div>
-  </div>
+  <!-- STATS -->
+  <div class="wrap"><section class="stats" id="stats" data-rv></section></div>
 </header>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap" aria-hidden="true">
-  <div class="marquee">
-    <div class="marquee-track" id="tickerTrack"></div>
-  </div>
-</div>
-
 <main class="wrap">
-  <!-- STATS -->
-  <section class="stats" id="stats" data-rv></section>
-
-  <!-- ABOUT / OVERVIEW BENTO -->
-  <section class="sec" id="about" data-screen-label="02 Overview">
+  <!-- ABOUT -->
+  <section class="sec" id="about" data-screen-label="02 About">
     <div class="shead" data-rv>
       <div>
-        <div class="k">01 — index</div>
-        <h2>A quick <span class="mark">tour</span></h2>
+        <div class="k">a little about me</div>
+        <h2>Hi — I'm <span class="mark">Ahnaf</span>.</h2>
       </div>
-      <p>The short version. Every card opens a full page with the rest of the story.</p>
+      <p>The short version. There's a longer one in the writing section, eventually.</p>
     </div>
 
-    <div class="bento">
-      <a class="card w7 about" href="#about-page" data-rv>
-        <div class="ch"><span>about.md</span><span class="go">read more <span class="ar">↗</span></span></div>
-        <div class="cb">
-          <p class="big" id="aboutBig"></p>
-          <div class="chips" id="aboutChips"></div>
-        </div>
-      </a>
-
-      <div class="card w5 term" data-rv>
-        <div class="ch"><span>zsh — 80×24</span><span class="dots">●●●</span></div>
-        <div class="cb"><pre id="termBody"></pre></div>
+    <div class="about-grid">
+      <div data-rv>
+        <p class="bio" id="aboutBig"></p>
+        <div class="chips" id="aboutChips"></div>
       </div>
 
-      <a class="card w8" href="#projects-page" id="work" data-rv>
-        <div class="ch"><span>projects/ · <span id="projCount"></span></span><span class="go">all projects <span class="ar">↗</span></span></div>
-        <div class="cb">
-          <h3>Built for fun, <span class="mark">built to learn.</span></h3>
-          <div class="projs" id="projs"></div>
-        </div>
-      </a>
-
-      <a class="card w4" href="#achievements-page" data-rv>
-        <div class="ch"><span>achievements.log</span><span class="go">all <span class="ar">↗</span></span></div>
-        <div class="cb">
-          <h3>Receipts</h3>
-          <ul class="ach" id="ach"></ul>
-        </div>
-      </a>
-
-      <a class="card w6" href="#skills-page" data-rv>
-        <div class="ch"><span>skills.json</span><span class="go">full stack <span class="ar">↗</span></span></div>
-        <div class="cb">
-          <h3>Toolkit</h3>
-          <div class="skg" id="skg"></div>
-        </div>
-      </a>
-
-      <div class="card w6" data-rv>
-        <div class="ch"><span>currently_learning.sh</span><span><span class="live"></span>in progress</span></div>
-        <div class="cb">
-          <h3>Rabbit holes</h3>
-          <div class="bars" id="bars"></div>
-        </div>
-      </div>
-
-      <a class="card w8" href="#blog-page" id="writing" data-rv>
-        <div class="ch"><span>blog/ · latest</span><span class="go">all posts <span class="ar">↗</span></span></div>
-        <div class="cb">
-          <h3>Writing</h3>
-          <ul class="posts" id="posts"></ul>
-        </div>
-      </a>
-
-      <a class="card w4" href="#interests-page" data-rv>
-        <div class="ch"><span>off_the_clock/</span><span class="go">more <span class="ar">↗</span></span></div>
-        <div class="cb">
-          <h3>Inputs that feed <span class="mark">the output</span></h3>
-          <div class="ints" id="ints"></div>
-        </div>
-      </a>
+      <aside class="panel" data-rv>
+        <h3>Things I'm proud of</h3>
+        <ul class="ach" id="ach"></ul>
+      </aside>
     </div>
   </section>
 
-  <!-- ASCII FIELD -->
-  <section class="ascii-panel" data-rv data-screen-label="03 Field">
-    <div class="ch"><span>charfield.js — 30fps</span><span class="hint">move the pointer · click to ripple</span></div>
-    <canvas id="ascii"></canvas>
+  <!-- NOW -->
+  <section class="sec" id="now" data-screen-label="03 Now">
+    <div class="shead" data-rv>
+      <div>
+        <div class="k">right now</div>
+        <h2>What I'm <span class="mark">into</span></h2>
+      </div>
+      <p>Updated whenever I remember. Which is most of the time.</p>
+    </div>
+
+    <div class="now-grid">
+      <div data-rv>
+        <p class="now-note" id="nowNote"></p>
+        <div class="skg" id="skg"></div>
+      </div>
+      <div class="bars" id="bars" data-rv></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="sec" id="work" data-screen-label="04 Work">
+    <div class="shead" data-rv>
+      <div>
+        <div class="k">selected work</div>
+        <h2>Things I've <span class="mark">built</span></h2>
+      </div>
+      <p>Mostly small tools made for myself, then cleaned up enough to show people.</p>
+    </div>
+    <div class="projs" id="projs" data-rv></div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="sec" id="writing" data-screen-label="05 Writing">
+    <div class="shead" data-rv>
+      <div>
+        <div class="k">writing</div>
+        <h2>Notes &amp; <span class="mark">essays</span></h2>
+      </div>
+      <p>Thinking out loud about software, school, and the occasional distro disaster.</p>
+    </div>
+    <ul class="posts" id="posts" data-rv></ul>
+  </section>
+
+  <!-- OFF THE CLOCK -->
+  <section class="sec" id="offclock" data-screen-label="06 Off the clock">
+    <div class="shead" data-rv>
+      <div>
+        <div class="k">off the clock</div>
+        <h2>When I'm <span class="mark">not</span> coding</h2>
+      </div>
+    </div>
+    <div class="ints" id="ints" data-rv></div>
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact" data-screen-label="04 Contact" data-rv>
-    <div class="k">04 — contact</div>
-    <h2>Let's build<br>something <span class="mark">worth</span><br>scrolling.</h2>
-    <a class="mail" id="mail" href="#"></a>
-    <div class="socials" id="socials"></div>
+  <section class="sec" id="contact" data-screen-label="07 Contact" data-rv>
+    <div class="contact">
+      <div class="k">one last thing</div>
+      <h2>Let's talk about<br>something <span class="mark">interesting</span>.</h2>
+      <p>Questions, project ideas, or just want to argue about Linux distributions — my inbox is open.</p>
+      <a class="mail" id="mail" href="#"></a>
+      <div class="socials" id="socials"></div>
+    </div>
   </section>
 </main>
 
@@ -200,9 +175,9 @@
   <div class="wrap">
     <span class="fsig" id="fsig"></span>
     <div class="fmeta">
-      <span>© <span id="year"></span> · hand-built, no tracking</span>
+      <span>© <span id="year"></span> Ahnaf Abrar Musnad</span>
+      <span>Made by hand in Chattogram</span>
       <span><a href="#admin">admin</a></span>
-      <span>keys <kbd>a</kbd> <kbd>p</kbd> <kbd>b</kbd> <kbd>c</kbd> <kbd>t</kbd></span>
     </div>
   </div>
 </footer>
